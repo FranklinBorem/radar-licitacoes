@@ -10,3 +10,4 @@ class Configuracoes(BaseSettings):
 
 
 configuracoes = Configuracoes()
+secret_key: str = "chave-so-para-desenvolvimento"

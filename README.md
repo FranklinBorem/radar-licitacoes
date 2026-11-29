@@ -1,77 +1,109 @@
 # Radar Comercial B2G
 
-Plataforma de inteligencia comercial com dados publicos de compras e licitacoes do setor publico.
-Ajuda empresas a descobrir quem compra o que elas vendem, onde, quanto e com que frequencia.
+Plataforma de inteligência comercial com dados públicos de compras governamentais.
+Ajuda empresas a descobrir **onde, quanto e de quem** os órgãos públicos compram,
+indo além de um simples buscador de editais.
 
-> Projeto em desenvolvimento. Nome de trabalho.
+> **Status:** em desenvolvimento (Etapa 1 — MVP). Projeto de aprendizado e portfólio.
+
+## O que já funciona
+
+- Coleta e importação de contratações do [PNCP](https://www.gov.br/pncp/pt-br) (Portal Nacional de Contratações Públicas).
+- Limpeza e padronização dos dados importados.
+- Pesquisa de contratações por texto, município, modalidade e situação (abertas), com paginação.
+- Tela web com a lista de contratações e o detalhe de cada compra.
+- Testes automatizados e verificação de código a cada alteração (GitHub Actions).
+- Publicação gratuita: site no Render e banco no Neon.
 
 ## Tecnologias
 
-Python 3.12, FastAPI, PostgreSQL, SQLAlchemy, Alembic, Jinja2, HTML, CSS e JavaScript.
+| Parte | Tecnologia |
+|---|---|
+| Linguagem | Python |
+| API e site | FastAPI + Jinja2 |
+| Banco de dados | PostgreSQL (Neon em produção, Docker no computador) |
+| Acesso ao banco | SQLAlchemy 2 + psycopg 3 |
+| Mudanças no banco | Alembic (migrações) |
+| Configuração | pydantic-settings (`.env` ou variáveis de ambiente) |
+| Telas | HTML, CSS e JavaScript puros |
+| Qualidade | pytest, ruff, GitHub Actions |
 
 ## Como rodar no seu computador
 
-### 1. Criar o ambiente virtual e instalar as dependencias
-
-Linux/Mac:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -e ".[dev]"
-```
-
-Windows (PowerShell):
+Pré-requisitos: Python, Docker e Git.
 
 ```powershell
+# 1. Baixar o projeto e criar o ambiente virtual
+git clone https://github.com/FranklinBorem/radar-licitacoes.git
+cd radar-licitacoes
 python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
-```
+.venv\Scripts\Activate.ps1          # Linux/Mac: source .venv/bin/activate
+pip install -r requirements.txt
 
-### 2. Criar o arquivo de configuracao
+# 2. Criar o arquivo de configuração local
+Copy-Item .env.example .env         # Linux/Mac: cp .env.example .env
 
-```bash
-cp .env.example .env        # Windows: copy .env.example .env
-```
-
-### 3. Subir o banco de dados
-
-```bash
+# 3. Subir o banco e criar as tabelas
 docker compose up -d
+alembic upgrade head
+
+# 4. Importar dados do PNCP (padrão: compras de ontem, até 20 por modalidade)
+python scripts/importar.py
+# ou escolhendo o dia e o limite por modalidade:
+python scripts/importar.py 2026-11-25 50
+
+# 5. Iniciar o site
+uvicorn radar.web.app:app --app-dir src --reload
 ```
 
-### 4. Rodar o site
+O site abre em `http://127.0.0.1:8000` e a documentação automática da API em
+`http://127.0.0.1:8000/docs`.
 
-```bash
-uvicorn radar.web.app:app --reload
-```
+### Testes e qualidade
 
-Abra http://127.0.0.1:8000 no navegador.
-
-### 5. Rodar os testes
-
-```bash
-pytest
-ruff check .
+```powershell
+pytest            # testes automatizados
+ruff check .      # verificação de estilo e erros comuns
 ```
 
 ## Estrutura do projeto
 
 ```
 src/radar/
-  dominio/        objetos do negocio (Python puro)
-  servicos/       casos de uso
-  repositorios/   acesso ao banco
-  infra/          PNCP, e-mail, conexao com o banco
-  web/            rotas, templates HTML, CSS e JS
-  analise/        consultas e relatorios de dados
-migrations/       mudancas nas tabelas (Alembic)
-notebooks/        analises exploratorias
-testes/           testes automaticos
+├── config.py          configurações lidas do .env
+├── infra/             banco de dados e acesso ao PNCP
+├── repositorios/      consultas e gravações no banco
+├── servicos/          regras de negócio (importação, limpeza)
+├── web/               rotas, templates e arquivos estáticos
+├── dominio/           (reservado) entidades de negócio
+└── analise/           (reservado) análise de dados
+migrations/            migrações do Alembic
+scripts/               scripts de coleta e importação
+testes/                testes automatizados
+docs/                  arquitetura e registro de decisões
 ```
 
-## Fonte dos dados
+Detalhes em [docs/arquitetura.md](docs/arquitetura.md).
 
-Portal Nacional de Contratacoes Publicas (PNCP): https://pncp.gov.br
-Projeto independente, sem vinculo com o governo.
+## Publicação (Render + Neon)
+
+- **Banco:** projeto no [Neon](https://neon.com). A variável `DATABASE_URL` deve começar com `postgresql+psycopg://`.
+- **Site:** Web Service no [Render](https://render.com) ligado a este repositório.
+  - Build Command: `pip install -r requirements.txt`
+  - Start Command: `uvicorn radar.web.app:app --app-dir src --host 0.0.0.0 --port $PORT`
+  - Variável de ambiente: `DATABASE_URL`
+- **Tabelas no Neon:** com `DATABASE_URL` apontando para o Neon, rodar `alembic upgrade head` uma vez.
+
+> No plano gratuito do Render o site "dorme" após alguns minutos sem acesso e leva cerca de
+> 1 minuto para acordar. O disco também é apagado a cada deploy; todo dado fica no banco.
+
+## Documentação
+
+- [Arquitetura](docs/arquitetura.md)
+- [Registro de decisões](docs/decisoes/README.md)
+- [Histórico de mudanças](CHANGELOG.md)
+- [Como contribuir](CONTRIBUTING.md)
+
+## Licença
+
+A definir.
