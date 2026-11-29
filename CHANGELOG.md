@@ -5,6 +5,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 Atualize este arquivo toda vez que concluir uma funcionalidade.
 
 ## [Não lançado]
+### Corrigido
+- Dependências do deploy passam a vir do `pyproject.toml`; `requirements.txt` removido.
 
 ### Em andamento
 - Cadastro e login de usuários (e-mail e senha).
