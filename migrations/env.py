@@ -7,8 +7,6 @@ from sqlalchemy import engine_from_config, pool
 from radar.config import configuracoes
 from radar.infra.banco import Base
 
-
-
 # Importe aqui os modelos das tabelas quando eles existirem,
 # para o Alembic enxerga-los. Exemplo:
 # from radar.repositorios import modelos  (e depois use "modelos" para o aviso sumir)
