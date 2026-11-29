@@ -63,7 +63,7 @@ Tabelas principais: `unidade_compradora`, `contratacao`, `item_contratacao`,
 
 | Ambiente | Banco | Site |
 |---|---|---|
-| Local | PostgreSQL em Docker (porta 5433) | `uvicorn` no computador |
+| Local | PostgreSQL em Docker (porta 5434) | `uvicorn` no computador |
 | Produção | Neon | Render |
 
 A única diferença entre eles é a variável `DATABASE_URL`.

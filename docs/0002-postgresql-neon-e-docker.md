@@ -7,7 +7,7 @@ Os dados de compras públicas são relacionais (compra, itens, resultados, forne
 precisam de busca e filtros. Não há orçamento para hospedagem paga.
 
 ## Decisão
-Usar PostgreSQL. No computador, ele roda em Docker (`docker-compose.yml`, porta 5433).
+Usar PostgreSQL. No computador, ele roda em Docker (`docker-compose.yml`, porta 5434).
 Em produção, usa o plano gratuito do Neon. A conexão vem da variável `DATABASE_URL`.
 
 ## Consequências
