@@ -10,6 +10,17 @@
 <body>
   <header class="topo">
     <a class="marca" href="/">Radar Comercial B2G</a>
+    <nav class="navegacao">
+      {% if usuario %}
+        <span class="usuario-logado">Olá, {{ usuario.nome }}</span>
+        <form method="post" action="/sair" class="form-sair">
+          <button type="submit" class="botao-secundario">Sair</button>
+        </form>
+      {% else %}
+        <a href="/entrar">Entrar</a>
+        <a href="/cadastro">Cadastrar</a>
+      {% endif %}
+    </nav>
   </header>
 
   <main class="conteudo">

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block titulo %}Cadastro — Radar Comercial B2G{% endblock %}
+
+{% block conteudo %}
+<section class="cartao-auth">
+  <h1>Criar conta</h1>
+  {% if erro %}
+    <p class="erro" role="alert">{{ erro }}</p>
+  {% endif %}
+  <form method="post" action="/cadastro" class="formulario-auth">
+    <label for="nome">Nome</label>
+    <input id="nome" name="nome" type="text" required maxlength="120" value="{{ nome }}">
+
+    <label for="email">E-mail</label>
+    <input id="email" name="email" type="email" required maxlength="255" value="{{ email }}">
+
+    <label for="senha">Senha (8 a 128 caracteres)</label>
+    <input id="senha" name="senha" type="password" required minlength="8" maxlength="128">
+
+    <button type="submit">Cadastrar</button>
+  </form>
+  <p class="alternativa-auth">Já tem conta? <a href="/entrar">Entrar</a></p>
+</section>
+{% endblock %}
