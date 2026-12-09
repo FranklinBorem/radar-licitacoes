@@ -12,6 +12,9 @@ Atualize este arquivo toda vez que concluir uma funcionalidade.
 - Porta padrão do banco local alinhada com o `docker-compose.yml` (5434).
 
 ### Documentação
+- Regras globais de workspace (`AGENTS.md`) e guia oficial do fluxo multiagente (`docs/fluxo-agentes.md`).
+- Especialização das skills em `.agents/skills/` (`demanda`, `arquiteto`, `dev-backend`, `dev-frontend`, `qa` e `documentacao`) com fronteiras rígidas e portões de aprovação.
+- Template de Pull Request (`.github/pull_request_template.md`), `CONTRIBUTING.md` e `README.md` atualizados para exigir PR em toda integração na `main`.
 - Registros de decisão movidos para `docs/decisoes/` e links corrigidos.
 - Arquitetura revisada com o fluxo real de importação.
 

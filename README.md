@@ -100,6 +100,8 @@ Detalhes em [docs/arquitetura.md](docs/arquitetura.md).
 
 ## Documentação
 
+- [Regras de trabalho e agentes (AGENTS.md)](AGENTS.md)
+- [Fluxo multiagente e Pull Requests](docs/fluxo-agentes.md)
 - [Arquitetura](docs/arquitetura.md)
 - [Registro de decisões](docs/decisoes/README.md)
 - [Histórico de mudanças](CHANGELOG.md)
