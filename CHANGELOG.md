@@ -8,6 +8,14 @@ Atualize este arquivo toda vez que concluir uma funcionalidade.
 ### Corrigido
 - Dependências do deploy passam a vir do `pyproject.toml`; `requirements.txt` removido.
 
+- `SECRET_KEY` agora é lida das configurações; em produção o sistema recusa a chave de desenvolvimento.
+- Porta padrão do banco local alinhada com o `docker-compose.yml` (5434).
+
+### Documentação
+- Registros de decisão movidos para `docs/decisoes/` e links corrigidos.
+- Arquitetura revisada com o fluxo real de importação.
+
+
 ### Em andamento
 - Cadastro e login de usuários (e-mail e senha).
 

@@ -89,9 +89,10 @@ Detalhes em [docs/arquitetura.md](docs/arquitetura.md).
 
 - **Banco:** projeto no [Neon](https://neon.com). A variável `DATABASE_URL` deve começar com `postgresql+psycopg://`.
 - **Site:** Web Service no [Render](https://render.com) ligado a este repositório.
-  - Build Command: `pip install .
+
   - Start Command: `uvicorn radar.web.app:app --app-dir src --host 0.0.0.0 --port $PORT`
-  - Variável de ambiente: `DATABASE_URL`
+  - Variáveis de ambiente: `DATABASE_URL`, `AMBIENTE=producao` e `SECRET_KEY`
+    (chave própria, gerada com `python -c "import secrets; print(secrets.token_hex(32))"`)
 - **Tabelas no Neon:** com `DATABASE_URL` apontando para o Neon, rodar `alembic upgrade head` uma vez.
 
 > No plano gratuito do Render o site "dorme" após alguns minutos sem acesso e leva cerca de

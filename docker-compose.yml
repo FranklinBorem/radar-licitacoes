@@ -1,5 +1,5 @@
 # Sobe apenas o banco de dados PostgreSQL para desenvolvimento.
-# Usa a porta 5433 no seu computador para nao conflitar com outro PostgreSQL ja instalado.
+# Usa a porta 5434 no seu computador para nao conflitar com outro PostgreSQL ja instalado.
 services:
   banco:
     image: postgres:16
