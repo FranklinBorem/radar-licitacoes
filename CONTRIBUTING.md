@@ -1,7 +1,10 @@
 # Como contribuir
 
-Este guia vale para todas as pessoas que trabalham no projeto. O objetivo é manter o
-histórico limpo, o código revisado e a `main` sempre funcionando.
+Este guia vale para todas as pessoas e agentes de IA que trabalham no projeto. O objetivo é
+manter o histórico limpo, o código revisado, tudo documentado e a `main` sempre funcionando.
+
+Consulte também as regras operacionais em [AGENTS.md](AGENTS.md) e o fluxo detalhado por
+papéis em [docs/fluxo-agentes.md](docs/fluxo-agentes.md).
 
 ## 1. Preparar o ambiente
 
