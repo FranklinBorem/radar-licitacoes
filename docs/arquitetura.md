@@ -8,10 +8,10 @@ responsabilidades separadas. Cada camada só conversa com a camada logo abaixo.
 ```mermaid
 flowchart TD
     N[Navegador<br/>HTML, CSS e JavaScript] --> W[web<br/>rotas e templates]
-    W --> S[servicos<br/>regras de negócio]
     W --> R[repositorios<br/>consultas ao banco]
-    S --> R
+    I[scripts/importar.py] --> S[servicos<br/>importação e limpeza]
     S --> P[infra/pncp<br/>acesso ao PNCP]
+    S --> R
     R --> B[(PostgreSQL<br/>Neon em produção)]
     P --> E[API do PNCP]
 ```
@@ -28,16 +28,20 @@ flowchart TD
 | `src/radar/dominio/` | Reservada para as entidades de negócio. |
 | `src/radar/analise/` | Reservada para análise de dados e correspondência de produtos. |
 
-**Regra de dependência:** `web → servicos → repositorios → infra`. A camada web nunca fala
-direto com o banco, e os repositórios nunca conhecem a web.
-Por que assim: trocar o banco, a fonte de dados ou a tela afeta uma camada só, e cada camada
-pode ser testada isoladamente.
+**Regra de dependência:** cada camada só chama a de baixo. Consultas simples vão direto
+da `web` para os `repositorios`; regras de negócio (importação, e no futuro login) ficam em
+`servicos`. Os `repositorios` nunca conhecem a web.
 
 ## Fluxo de dados
 
-1. **Coleta:** `infra/pncp.py` consulta a API pública do PNCP.
-2. **Tratamento:** `servicos/limpador.py` padroniza os campos e `servicos/importacao.py` coordena o processo.
-3. **Gravação:** `repositorios/importacao.py` grava no PostgreSQL.
+1. **Coleta:** `scripts/importar.py` pede ao `ServicoImportacao` as compras de um dia.
+   O `infra/pncp.py` consulta a API do PNCP (só Minas Gerais, modalidades Pregão Eletrônico
+   e Dispensa), com novas tentativas quando o PNCP falha.
+2. **Tratamento:** `servicos/limpador.py` padroniza os campos: tira HTML dos textos,
+   guarda só dígitos do CNPJ e descarta CPF de pessoa física (por causa da LGPD).
+3. **Gravação:** cada compra é gravada inteira ou nada, numa única transação. Se uma
+   falhar, as outras continuam. A resposta original do PNCP fica guardada na coluna
+   `dados_brutos`, para auditoria e reprocessamento.
 4. **Consulta:** `repositorios/contratacoes.py` pesquisa e pagina os dados.
 5. **Entrega:** `web/rotas.py` expõe os dados em `/api/contratacoes` e na tela inicial.
 
@@ -53,8 +57,7 @@ pode ser testada isoladamente.
 A documentação interativa fica em `/docs`.
 
 ## Banco de dados
-
-Tabelas principais: `unidade_compradora`, `contratacao`, `item_contratacao`,
+Tabelas principais: `orgao`, `unidade_compradora`, `contratacao`, `item_contratacao`,
 `resultado_item` e `fornecedor`. A definição completa está em
 `migrations/versions/0001_tabelas_iniciais.py`. As mudanças são feitas por migrações
 (veja [ADR 0004](decisoes/0004-migracoes-escritas-a-mao.md)).
