@@ -5,11 +5,11 @@ from alembic import context
 from sqlalchemy import engine_from_config, pool
 
 from radar.config import configuracoes
+from radar.dominio import Usuario
 from radar.infra.banco import Base
 
-# Importe aqui os modelos das tabelas quando eles existirem,
-# para o Alembic enxerga-los. Exemplo:
-# from radar.repositorios import modelos  (e depois use "modelos" para o aviso sumir)
+# Referencia explicita aos modelos ORM para o Alembic incluir as tabelas em Base.metadata.
+_modelos = (Usuario,)
 
 config = context.config
 config.set_main_option("sqlalchemy.url", configuracoes.database_url.replace("%", "%%"))
