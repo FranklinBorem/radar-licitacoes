@@ -59,8 +59,9 @@ flowchart TD
 4. **Respeitar o Portão 2 (Aprovação do QA):** nenhum PR é aberto ou dado como pronto sem o
    parecer **APROVADO** do `qa` com `ruff check .` e `pytest` verdes.
 5. **Respeitar o Portão 3 (Pull Request):** o trabalho termina enviando a branch para o
-   repositório remoto (`git push -u origin <branch>`) e entregando a descrição pronta do PR
-   (seguindo `.github/pull_request_template.md`) para revisão e merge no GitHub.
+   repositório remoto (`git push -u origin <branch>`) e entregando obrigatoriamente ao
+   usuário o link do PR, o título sugerido e o texto completo em Markdown (seguindo
+   `.github/pull_request_template.md`) pronto para colar na abertura do Pull Request.
 
 ## Documentação obrigatória por tipo de entrega
 

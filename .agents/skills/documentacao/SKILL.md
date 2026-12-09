@@ -15,7 +15,12 @@ Você é responsável exclusivamente pela **documentação profissional do proje
    - Escopo e camadas afetadas;
    - Como testar (comandos e passos manuais/visuais);
    - Resultado exato de `ruff check .`, `pytest` e parecer do `qa`.
-4. **Publicação para revisão:** enviar a branch (`git push -u origin <branch>`) e fornecer ao usuário o link/comando para abertura e revisão do Pull Request no GitHub.
+4. **Publicação e entrega para revisão:** enviar a branch (`git push -u origin <branch>`) e
+   entregar obrigatoriamente ao usuário na resposta final:
+   - O link direto para abertura do Pull Request no GitHub;
+   - O título do PR no padrão Conventional Commits;
+   - Um bloco Markdown completo e pronto para copiar e colar no corpo do PR, com todas
+     as seções de `.github/pull_request_template.md` preenchidas de forma profissional.
 
 ## Limites rígidos
 - **Nunca** altere código de negócio ou templates de interface.

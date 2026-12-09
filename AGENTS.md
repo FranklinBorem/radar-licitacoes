@@ -11,6 +11,12 @@ A documentação completa do fluxo está em [docs/fluxo-agentes.md](docs/fluxo-a
 - **Nada é integrado à `main` sem Pull Request** aberto no GitHub, com checks verdes
   (`ruff check .` e `pytest`), template preenchido (`.github/pull_request_template.md`) e
   aprovação humana.
+- **Sempre que solicitar ao usuário a abertura de um Pull Request, entregue obrigatoriamente:**
+  1. O link para abrir o PR no GitHub;
+  2. O **título sugerido** do PR (Conventional Commits);
+  3. O **texto completo em Markdown pronto para colar no PR**, preenchendo integralmente
+     `.github/pull_request_template.md` com o resumo técnico, escopo, arquivos alterados,
+     passos de teste e lista de conferência verificada.
 - Commits seguem o padrão [Conventional Commits](https://www.conventionalcommits.org/pt-br/)
   em português (`tipo(escopo): descrição curta no imperativo`).
 
